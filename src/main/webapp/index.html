@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Data Upload</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 50px 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 450px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .file-input-wrapper {
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-input-wrapper:hover {
+            background-color: #f0f0ff;
+            border-color: #764ba2;
+        }
+        
+        .file-input-wrapper input {
+            display: none;
+        }
+        
+        .file-label {
+            cursor: pointer;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 16px;
+        }
+     
+        .file-name {
+            color: #555;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 50px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.5);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Upload Your Data</h2>
+        <p>Upload a CSV file to save data to database</p>
+        
+        <form action="UploadServlet" method="post" enctype="multipart/form-data">
+            <div class="file-input-wrapper" onclick="document.getElementById('fileInput').click()">
+                <label class="file-label">Click to choose CSV file</label>
+                <input type="file" id="fileInput" name="csvFile" accept=".csv" 
+                       onchange="document.querySelector('.file-name').textContent = this.files[0].name">
+                <div class="file-name">No file chosen</div>
+            </div>
+            <button type="submit">Upload & Save</button>
+        </form>
+    </div>
+</body>
+</html>
